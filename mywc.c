@@ -9,15 +9,13 @@ int main (int argc, char *argv[]) {
 	long lines = 0;
 	long words = 0;
 	int in_word = 0;
-	if (argc < 2) {
-		printf("usage: ./mywc file\n");
-		return 1;
-	}
-
-	int fd = open(argv[1], O_RDONLY);
-	if (fd < 0) {
-		perror("open");
-		return 1;
+	int fd = 0;
+	if (argc >= 2) {
+    	fd = open(argv[1], O_RDONLY);
+    	if (fd < 0) {
+        	perror("open");
+        	return 1;
+    	}
 	}
 	while ( (n = read(fd, buf, sizeof(buf))) > 0) {
 		bytes = bytes + n;
@@ -32,7 +30,10 @@ int main (int argc, char *argv[]) {
 			}
 		}
 	}
-	printf("%ld %ld %ld %s\n",bytes, words, lines, argv[1]);
+	if (argc >= 2) 
+		printf("%ld %ld %ld %s\n", lines, words, bytes, argv[1]);
+	else
+		printf("%ld %ld %ld\n", lines, words, bytes);
 	close(fd);
 	return 0;
 }
